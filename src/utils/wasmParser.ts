@@ -161,23 +161,24 @@ export function parseTextToBrailleCells(
           }),
         ];
 
-        // 数字の直後にあ行・ら行が続く場合はつなぎ符 [3,6] を挿入
-        const nextChar = kanaEiSuu[j];
-        if (nextChar && A_AND_RA_GYO.has(nextChar)) {
-          subCells.push({
-            character: 'つなぎ符',
-            brailleChar: hexToBraille(brailleCodes.tsunagiFu),
-            dots: hexToDots(brailleCodes.tsunagiFu),
-            colorType: 'kigou',
-          });
-        }
-
         results.push({
           character: numWord,
           subCells,
           columnSpan: subCells.length,
           comment: `数字: ${numWord}`,
         });
+
+        // 数字の直後にあ行・ら行が続く場合は独立したセルとしてつなぎ符 [3,6] を追加
+        const nextChar = kanaEiSuu[j];
+        if (nextChar && A_AND_RA_GYO.has(nextChar)) {
+          results.push({
+            character: 'つなぎ符',
+            brailleChar: hexToBraille(brailleCodes.tsunagiFu),
+            dots: hexToDots(brailleCodes.tsunagiFu),
+            colorType: 'kigou',
+            comment: '数字の後にあ行・ら行が続くためつなぎ符を挿入',
+          });
+        }
 
         i = j;
         continue;
