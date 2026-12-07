@@ -53,6 +53,11 @@ const symbolBrailleMap: Record<string, { hex: brailleHex; dots: BrailleCode }> =
     '）': { hex: 0x36, dots: [2, 3, 5, 6] },
   };
 
+const A_AND_RA_GYO = new Set([
+  ...['あ', 'い', 'う', 'え', 'お'],
+  ...['ら', 'り', 'る', 'れ', 'ろ'],
+]);
+
 export function parseTextToBrailleCells(
   predictor: Predictor,
   input: string
@@ -126,6 +131,7 @@ export function parseTextToBrailleCells(
       }
 
       // 2.5. 連続する数字の処理
+      // 2.5. 連続する数字の処理
       if (/[0-9]/.test(char)) {
         let numWord = '';
         let j = i;
@@ -154,6 +160,17 @@ export function parseTextToBrailleCells(
             } satisfies SubCellData;
           }),
         ];
+
+        // 数字の直後にあ行・ら行が続く場合はつなぎ符 [3,6] を挿入
+        const nextChar = kanaEiSuu[j];
+        if (nextChar && A_AND_RA_GYO.has(nextChar)) {
+          subCells.push({
+            character: 'つなぎ符',
+            brailleChar: hexToBraille(brailleCodes.tsunagiFu),
+            dots: hexToDots(brailleCodes.tsunagiFu),
+            colorType: 'kigou',
+          });
+        }
 
         results.push({
           character: numWord,
