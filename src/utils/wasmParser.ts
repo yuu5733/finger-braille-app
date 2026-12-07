@@ -47,8 +47,8 @@ const symbolBrailleMap: Record<string, { hex: brailleHex; dots: BrailleCode }> =
     '！': { hex: 0x16, dots: [2, 3, 5] },
     // "、": { hex: 0x30, dots: [5, 6] },
     // "・": { hex: 0x10, dots: [5] },
-    '「': { hex: 0x36, dots: [3, 6] },
-    '」': { hex: 0x36, dots: [3, 6] },
+    '「': { hex: 0x24, dots: [3, 6] },
+    '」': { hex: 0x24, dots: [3, 6] },
     '（': { hex: 0x36, dots: [2, 3, 5, 6] },
     '）': { hex: 0x36, dots: [2, 3, 5, 6] },
   };
