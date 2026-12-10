@@ -81,19 +81,10 @@ const MobileBrailleAppContent: FC<{
       <div className={styles.titleWrapper}>
         <h1>指点字練習 (スマホ版)</h1>
         <p className={styles.description}>
-          画面のボタンをタッチして練習できます<br/>
+          画面のボタンをタッチして練習できます
+          <br />
           横向きが打ちやすいと思います！
         </p>
-      </div>
-      <div className={styles.inputAreaWrapper}>
-        <div className={styles.mobileModeWrapper}>
-          <ModeDisplay currentMode={currentMode} />
-        </div>
-        <MobileBrailleInput
-          pressedKeys={pressedKeys}
-          onKeyPress={onKeyPress}
-          onKeyRelease={onKeyRelease}
-        />
       </div>
 
       {/* outputArea と ResultDisplay を囲むラッパー */}
@@ -120,6 +111,17 @@ const MobileBrailleAppContent: FC<{
 
       <div aria-live="polite" className="sr-only">
         {announcement}
+      </div>
+
+      <div className={styles.inputAreaWrapper}>
+        <div className={styles.mobileModeWrapper}>
+          <ModeDisplay currentMode={currentMode} />
+        </div>
+        <MobileBrailleInput
+          pressedKeys={pressedKeys}
+          onKeyPress={onKeyPress}
+          onKeyRelease={onKeyRelease}
+        />
       </div>
     </>
   );

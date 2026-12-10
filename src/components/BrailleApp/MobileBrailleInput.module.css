@@ -10,7 +10,7 @@
   flex-direction: column;
   align-items: center;
   width: 100%;
-  gap: 40px;
+  gap: 20px;
 }
 
 @media screen and (orientation: landscape) {
@@ -47,7 +47,7 @@
 
 @media screen and (orientation: landscape) {
   .fingerGroup {
-    margin-top: 1rem;
+    margin-top: 0.75rem;
   }
 }
 
