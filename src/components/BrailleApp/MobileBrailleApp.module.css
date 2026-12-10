@@ -8,24 +8,16 @@
   flex-direction: column;
   align-items: center;
   width: 100%;
-  margin-bottom: 32px;
-}
-
-@media screen and (orientation: landscape) {
-  .inputAreaWrapper {
-    margin-bottom: 20px;
-  }
 }
 
 .mobileModeWrapper {
   display: flex;
   justify-content: center;
   width: 100%;
-  margin-bottom: 4px;
 }
 
 .outputLabel {
-  margin-bottom: 32px;
+  margin-bottom: 16px;
   padding-right: 16px;
   padding-left: 16px;
   width: 100%;
@@ -43,6 +35,7 @@
 
 .bottomContainer {
   display: flex;
+  margin-bottom: 8px;
   flex-direction: column;
   align-items: center;
   width: 100%;
@@ -54,6 +47,7 @@
   width: 100%;
 }
 
+/* 横長の時 */
 @media screen and (orientation: landscape) {
   .titleWrapper {
     display: none;
@@ -63,9 +57,10 @@
     flex-direction: row;
     justify-content: center;
     align-items: flex-end;
-    gap: 20px;
+    gap: 10px;
     width: 100%;
-    margin-top: -80px;
+    margin-top: -60px;
+    padding-right: 64px;
   }
 
   .outputLabel {
