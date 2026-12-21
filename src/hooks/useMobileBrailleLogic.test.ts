@@ -2,7 +2,7 @@ import { renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { useMobileBrailleLogic } from './useMobileBrailleLogic';
 import { useBrailleContext } from '../contexts/BrailleContext';
-import type { BrailleCode, BrailleData, InputMode } from '../data/types';
+import type { BrailleCode, BrailleData, InputMode } from '../types/braille';
 
 vi.mock('../contexts/BrailleContext', () => ({
   useBrailleContext: vi.fn(),

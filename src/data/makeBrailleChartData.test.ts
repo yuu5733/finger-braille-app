@@ -9,7 +9,7 @@ import {
   tokushuTableData,
   ryakugoTableData,
 } from './makeBrailleChartData';
-import type { BrailleRowData } from './types';
+import type { BrailleRowData } from '../types/braille';
 
 function expectAllCellsPopulated(rows: BrailleRowData[]) {
   expect(rows.length).toBeGreaterThan(0);

@@ -1,7 +1,7 @@
 import { renderHook } from '@testing-library/react';
 import { describe, expect, test, vi } from 'vitest';
 import { useBrailleOutputProcessor } from './useBrailleOutputProcessor';
-import type { BrailleData } from '../data/types';
+import type { BrailleData } from '../types/braille';
 
 describe('useBrailleOutputProcessor', () => {
   test('pendingData が null のときは何も出力せずリセットもしない', () => {

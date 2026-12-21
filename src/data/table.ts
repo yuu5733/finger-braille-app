@@ -1,4 +1,4 @@
-import type { brailleHex, InputMode, InputModeConfig } from '../data/types';
+import type { brailleHex, InputMode, InputModeConfig } from '../types/braille';
 
 //清音のテーブル
 export const hiraganaTable: Record<string, brailleHex> = {

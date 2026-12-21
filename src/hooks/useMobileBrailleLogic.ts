@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 
-import type { BrailleCode } from '../data/types.ts';
+import type { BrailleCode } from '../types/braille.ts';
 
 import { useBrailleContext } from '../contexts/BrailleContext';
 import { useBrailleOutputProcessor } from './useBrailleOutputProcessor';

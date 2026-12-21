@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 import { hexToBraille } from './hexToBraille';
-import type { brailleHex } from '../data/types';
+import type { brailleHex } from '../types/braille';
 
 describe('hexToBraille', () => {
   test('代表的な16進コードがUnicode点字文字に変換される', () => {

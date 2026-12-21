@@ -1,4 +1,4 @@
-import type { BrailleCode, brailleHex } from "../data/types"
+import type { BrailleCode, brailleHex } from '../types/braille';
 
 /**
  * 指点字の点の番号（1から6の配列）を、対応する16進数の点字コードに変換する。
@@ -43,5 +43,5 @@ export function dotsToHex(dots: BrailleCode): brailleHex {
     }
   }
 
-  return hexCode as brailleHex;;
+  return hexCode as brailleHex;
 }

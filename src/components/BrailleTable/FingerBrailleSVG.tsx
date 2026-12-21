@@ -2,7 +2,7 @@
 
 // 2. 型定義 (Type Imports)
 import type { FC } from 'react';
-import type { BrailleDot, BrailleColorType } from '../../data/types';
+import type { BrailleDot, BrailleColorType } from '../../types/braille';
 
 // 3. サードパーティライブラリ (※ 無し)
 

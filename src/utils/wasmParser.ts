@@ -5,7 +5,7 @@ import type {
   SubCellData,
   BrailleCode,
   brailleHex,
-} from '../data/types';
+} from '../types/braille';
 
 import { hexToDots } from './hexToDots';
 import { hexToBraille } from './hexToBraille';

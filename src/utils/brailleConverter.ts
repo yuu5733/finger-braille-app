@@ -1,7 +1,12 @@
 // 1. コアライブラリ (※ 無し)
 
 // 2. 型定義 (Type Imports)
-import type { BrailleData, BrailleCode, BrailleDot, brailleHex } from '../data/types';
+import type {
+  BrailleData,
+  BrailleCode,
+  BrailleDot,
+  brailleHex,
+} from '../types/braille';
 
 // 3. サードパーティライブラリ (※ 無し)
 
@@ -18,14 +23,22 @@ import { numberTable, alphabetTable } from '../data/table';
 
 // キーと点字の点の対応マップ
 const keyToDotMap: Record<string, BrailleDot> = {
-  'f': 1, 'd': 2, 's': 3,
-  'j': 4, 'k': 5, 'l': 6
+  f: 1,
+  d: 2,
+  s: 3,
+  j: 4,
+  k: 5,
+  l: 6,
 };
 
 // 点の番号 -> キーボードのキー への逆マッピング
 const dotToKeyMap: Record<BrailleDot, string> = {
-    1: 'f', 2: 'd', 3: 's',
-    4: 'j', 5: 'k', 6: 'l'
+  1: 'f',
+  2: 'd',
+  3: 's',
+  4: 'j',
+  5: 'k',
+  6: 'l',
 };
 
 function arraysEqual(a: BrailleCode, b: BrailleCode): boolean {
@@ -44,7 +57,7 @@ function arraysEqual(a: BrailleCode, b: BrailleCode): boolean {
 export function getBrailleData(pressedKeys: Set<string>): BrailleData | null {
   // Setから点の配列に変換し、数字順にソートする
   const currentDots: BrailleCode = Array.from(pressedKeys)
-    .map(key => keyToDotMap[key])
+    .map((key) => keyToDotMap[key])
     .filter((dot): dot is BrailleDot => dot !== undefined)
     .sort((a, b) => a - b);
 
@@ -64,7 +77,7 @@ export function getBrailleData(pressedKeys: Set<string>): BrailleData | null {
 export function getNumberData(pressedKeys: Set<string>): BrailleData | null {
   // Setから点の配列に変換し、数字順にソートする
   const currentDots = Array.from(pressedKeys)
-    .map(key => keyToDotMap[key])
+    .map((key) => keyToDotMap[key])
     .filter((dot): dot is BrailleDot => dot !== undefined)
     .sort((a, b) => a - b);
 
@@ -96,7 +109,7 @@ export function getNumberData(pressedKeys: Set<string>): BrailleData | null {
 export function getAlphabetData(pressedKeys: Set<string>): BrailleData | null {
   // Setから点の配列に変換し、数字順にソートする
   const currentDots = Array.from(pressedKeys)
-    .map(key => keyToDotMap[key])
+    .map((key) => keyToDotMap[key])
     .filter((dot): dot is BrailleDot => dot !== undefined)
     .sort((a, b) => a - b);
 
@@ -127,7 +140,7 @@ export function getAlphabetData(pressedKeys: Set<string>): BrailleData | null {
  */
 export function getCurrentDots(pressedKeys: Set<string>): BrailleCode {
   return Array.from(pressedKeys)
-    .map(key => keyToDotMap[key])
+    .map((key) => keyToDotMap[key])
     .filter((dot): dot is BrailleDot => dot !== undefined) // 点に対応しないキーは除外
     .sort((a, b) => a - b);
 }
@@ -139,17 +152,20 @@ export function getCurrentDots(pressedKeys: Set<string>): BrailleCode {
  * @param targetHex 比較対象の点字コード（Hex値、例: brailleCodes.suFu）
  * @returns 一致すれば true
  */
-export function isBrailleCodeMatch(pressedKeys: Set<string>, targetHex: brailleHex): boolean {
-    // 1. 押されているキーから現在の点の配列を取得
-    const currentDots = getCurrentDots(pressedKeys);
+export function isBrailleCodeMatch(
+  pressedKeys: Set<string>,
+  targetHex: brailleHex
+): boolean {
+  // 1. 押されているキーから現在の点の配列を取得
+  const currentDots = getCurrentDots(pressedKeys);
 
-    if (currentDots.length === 0) {
-        return false;
-    }
+  if (currentDots.length === 0) {
+    return false;
+  }
 
-    // 2. 点の配列をHex値に変換 (この関数がソートを担保していることが重要)
-    const currentHex = dotsToHex(currentDots);
+  // 2. 点の配列をHex値に変換 (この関数がソートを担保していることが重要)
+  const currentHex = dotsToHex(currentDots);
 
-    // 3. 目的のHex値と比較
-    return currentHex === targetHex;
+  // 3. 目的のHex値と比較
+  return currentHex === targetHex;
 }

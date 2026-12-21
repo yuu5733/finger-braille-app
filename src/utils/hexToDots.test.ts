@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest';
 import { hexToDots } from './hexToDots';
 import { dotsToHex } from './dotsToHex';
-import type { brailleHex } from '../data/types';
+import type { brailleHex } from '../types/braille';
 
 describe('hexToDots', () => {
   test('0x00 は空配列、0x3f は [1, 2, 3, 4, 5, 6] を返す', () => {

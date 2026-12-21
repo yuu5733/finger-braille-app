@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { useBrailleLogic } from './useBrailleMainLogic';
 import { useBrailleContext } from '../contexts/BrailleContext';
 import { useKeyboardListener } from './useKeyboardListener';
-import type { BrailleCode, BrailleData, InputMode } from '../data/types';
+import type { BrailleCode, BrailleData, InputMode } from '../types/braille';
 
 vi.mock('../contexts/BrailleContext', () => ({
   useBrailleContext: vi.fn(),

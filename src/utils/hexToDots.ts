@@ -1,7 +1,7 @@
 // 1. コアライブラリ (※ 無し)
 
 // 2. 型定義 (Type Imports)
-import type { BrailleCode, brailleHex } from '../data/types';
+import type { BrailleCode, brailleHex } from '../types/braille';
 
 // 3. サードパーティライブラリ (※ 無し)
 
@@ -10,8 +10,6 @@ import type { BrailleCode, brailleHex } from '../data/types';
 // 5. 相対パスによるインポート (※ 無し)
 
 // 6. スタイルシート / アセット
-
-
 
 // Unicode点字データの16進コードを、押されている点の番号（1から6まで）の配列に変換するユーティリティ関数
 export function hexToDots(hexCode: brailleHex): BrailleCode {

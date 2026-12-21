@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import type { FC } from 'react';
-import type { BrailleDot } from '../../data/types';
+import type { BrailleDot } from '../../types/braille';
 import styles from './FingerButton.module.css';
 
 interface FingerButtonProps {

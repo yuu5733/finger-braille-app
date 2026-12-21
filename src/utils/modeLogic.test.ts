@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 import { getConvertedCharacter, getModeFromModeChar } from './modeLogic';
-import type { ModeChar } from '../data/types';
+import type { ModeChar } from '../types/braille';
 
 describe('modeLogic', () => {
   describe('getConvertedCharacter', () => {

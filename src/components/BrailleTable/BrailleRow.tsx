@@ -2,7 +2,7 @@
 
 // 2. 型定義 (Type Imports)
 import type { FC } from 'react';
-import type { BrailleRowData, BrailleColorType } from '../../data/types'; 
+import type { BrailleRowData, BrailleColorType } from '../../types/braille';
 
 // 3. サードパーティライブラリ (※ 無し)
 
@@ -16,9 +16,21 @@ import styles from './BrailleRow.module.css';
 
 interface BrailleRowProps extends BrailleRowData {}
 
-const BrailleRow: FC<BrailleRowProps> = ({ category, cells, colorType: rowColorTypeProp }) => {
-  const isNumberOrAlphabetRow = category === '数字' || category === 'A〜J' || category === 'K〜T' || category === 'U〜Z'; 
-  const isLongCharacter = category === '記号など(数字)' || category === '外字符など' || category === '記号' || category === 'かっこ'; 
+const BrailleRow: FC<BrailleRowProps> = ({
+  category,
+  cells,
+  colorType: rowColorTypeProp,
+}) => {
+  const isNumberOrAlphabetRow =
+    category === '数字' ||
+    category === 'A〜J' ||
+    category === 'K〜T' ||
+    category === 'U〜Z';
+  const isLongCharacter =
+    category === '記号など(数字)' ||
+    category === '外字符など' ||
+    category === '記号' ||
+    category === 'かっこ';
   const isRyakugoRow = category === 'よく使う略語';
 
   const gridClassName = isRyakugoRow
@@ -30,8 +42,20 @@ const BrailleRow: FC<BrailleRowProps> = ({ category, cells, colorType: rowColorT
     if (cat === 'や行') return 'yagyou';
     if (cat === 'わ行') return 'wagyou';
     if (cat === '数字') return 'number';
-    if (cat === 'A〜J' || cat === 'K〜T' || cat === 'U〜Z' || cat === 'よく使う略語') return 'alphabet';
-    if (cat === '記号' || cat === 'かっこ' || cat === '記号など(数字)' || cat === '外字符など') return 'kigou';
+    if (
+      cat === 'A〜J' ||
+      cat === 'K〜T' ||
+      cat === 'U〜Z' ||
+      cat === 'よく使う略語'
+    )
+      return 'alphabet';
+    if (
+      cat === '記号' ||
+      cat === 'かっこ' ||
+      cat === '記号など(数字)' ||
+      cat === '外字符など'
+    )
+      return 'kigou';
     return 'hiragana';
   };
 
@@ -42,9 +66,7 @@ const BrailleRow: FC<BrailleRowProps> = ({ category, cells, colorType: rowColorT
   return (
     <section className={styles.brailleRowSection}>
       {/* 1. カテゴリ見出し */}
-      <h3 className={styles.categoryHeader}>
-        {category}
-      </h3>
+      <h3 className={styles.categoryHeader}>{category}</h3>
 
       {/* 2. セルを並べるグリッドコンテナ (ul) */}
       <ul className={gridClassName}>

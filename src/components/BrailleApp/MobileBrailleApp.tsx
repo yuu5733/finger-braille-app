@@ -8,7 +8,7 @@ import type {
   InputMode,
   BrailleChar,
   BrailleCode,
-} from '../../data/types';
+} from '../../types/braille';
 import type { BrailleContextType } from '../../contexts/BrailleContext';
 
 // 3. サードパーティライブラリ (※ 無し)

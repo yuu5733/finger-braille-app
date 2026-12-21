@@ -2,7 +2,11 @@
 
 // 2. 型定義 (Type Imports)
 import type { FC } from 'react';
-import type { BrailleData, BrailleColorType, SubCellData } from '../../data/types'; 
+import type {
+  BrailleData,
+  BrailleColorType,
+  SubCellData,
+} from '../../types/braille.ts';
 
 // 3. サードパーティライブラリ (※ 無し)
 
@@ -14,7 +18,6 @@ import FingerBrailleSVG from './FingerBrailleSVG'; // SVGコンポーネント�
 
 // 6. スタイルシート / アセット
 import styles from './BrailleCell.module.css';
-
 
 interface BrailleCellProps extends BrailleData {
   /** 文字の長さの関係で、classを追加する必要があるか */
@@ -40,20 +43,23 @@ const getSubCellColorType = (
   return parentColorType || 'hiragana';
 };
 
-const BrailleCell: FC<BrailleCellProps> = ({ 
-  character, 
-  dots, 
-  brailleChar, 
-  subCells, 
-  columnSpan = 1, 
-  comment, 
-  flag, 
-  colorType }) => {
-  const characterClassName = flag ? `${styles.character} ${styles.longCharacter}` : styles.character;
+const BrailleCell: FC<BrailleCellProps> = ({
+  character,
+  dots,
+  brailleChar,
+  subCells,
+  columnSpan = 1,
+  comment,
+  flag,
+  colorType,
+}) => {
+  const characterClassName = flag
+    ? `${styles.character} ${styles.longCharacter}`
+    : styles.character;
 
   // subCellsがあるかどうかでラッパーのクラスを切り替える
-  const wrapperClassName = subCells 
-    ? `${styles.contentWrapper} ${styles.multiContentWrapper}` 
+  const wrapperClassName = subCells
+    ? `${styles.contentWrapper} ${styles.multiContentWrapper}`
     : styles.contentWrapper;
 
   return (
@@ -86,9 +92,9 @@ const BrailleCell: FC<BrailleCellProps> = ({
 
                 return (
                   <div key={index} className={styles.subSvgItem}>
-                    <FingerBrailleSVG 
-                      brailleDots={sub.dots} 
-                      colorType={finalSubColorType} 
+                    <FingerBrailleSVG
+                      brailleDots={sub.dots}
+                      colorType={finalSubColorType}
                     />
                   </div>
                 );
@@ -99,10 +105,17 @@ const BrailleCell: FC<BrailleCellProps> = ({
           /* 従来の単一セル形式 */
           <>
             <div className={styles.fingerBraille}>
-              <FingerBrailleSVG brailleDots={dots || []} colorType={colorType} />
+              <FingerBrailleSVG
+                brailleDots={dots || []}
+                colorType={colorType}
+              />
             </div>
-            <p className={styles.dotNumbers}>[{dots ? dots.join(', ') : 'なし'}]</p>
-            <p className={styles.brailleCharContainer}><span>{brailleChar}</span></p>
+            <p className={styles.dotNumbers}>
+              [{dots ? dots.join(', ') : 'なし'}]
+            </p>
+            <p className={styles.brailleCharContainer}>
+              <span>{brailleChar}</span>
+            </p>
           </>
         )}
 

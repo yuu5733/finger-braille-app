@@ -1,22 +1,22 @@
 // 1. コアライブラリ (※ 無し)
 
 // 2. 型定義 (Type Imports)
-import type { InputMode, ModeChar } from '../data/types';
+import type { InputMode, ModeChar } from '../types/braille';
 
 // 3. サードパーティライブラリ (※ 無し)
 
 // 4. プロジェクト内のモジュール / エイリアスパス
 
 // 5. 相対パスによるインポート (※ 無し)
-import { 
-  dakuonMap, 
-  handakuonMap, 
-  youonMap, 
-  youdakuonMap, 
+import {
+  dakuonMap,
+  handakuonMap,
+  youonMap,
+  youdakuonMap,
   youhandakuonMap,
   tokushuGimonfuMap,
   tokushuKutenMap,
-  tokushu456Map
+  tokushu456Map,
 } from '../data/table';
 
 // 6. スタイルシート / アセット
@@ -27,32 +27,35 @@ import {
  * @param character 清音の文字
  * @returns 変換後の文字
  */
-export function getConvertedCharacter(mode: InputMode, character: string): string {
+export function getConvertedCharacter(
+  mode: InputMode,
+  character: string
+): string {
   if (character === '不明') return '不明';
-    
+
   // 1. 濁音モードの処理
   if (mode === 'Dakuon') {
     return dakuonMap[character] || character; // マッピングがなければ清音を返す
-  } 
-  
+  }
+
   // 2. 半濁音モードの処理
   if (mode === 'Handakuon') {
-    return handakuonMap[character] || character; 
+    return handakuonMap[character] || character;
   }
 
   // 3. 拗音モードの処理
   if (mode === 'Youon') {
-    return youonMap[character] || character; 
+    return youonMap[character] || character;
   }
-  
+
   // 4. 拗濁音モードの処理
   if (mode === 'YouDakuon') {
-    return youdakuonMap[character] || character; 
+    return youdakuonMap[character] || character;
   }
 
   // 5. 拗半濁音モードの処理
   if (mode === 'YouHandakuon') {
-    return youhandakuonMap[character] || character; 
+    return youhandakuonMap[character] || character;
   }
 
   // 6. 特殊音（疑問符 [2,6]）モードの処理
@@ -75,7 +78,6 @@ export function getConvertedCharacter(mode: InputMode, character: string): strin
   return character;
 }
 
-
 /**
  * 確定したモード符の文字から、対応する次の入力モードを取得する。
  * (Suuji や Alphabet の解除、待機モードの遷移などに使用)
@@ -85,16 +87,16 @@ export function getConvertedCharacter(mode: InputMode, character: string): strin
 export function getModeFromModeChar(modeChar: ModeChar): InputMode | null {
   // ModeChar型に限定されたマッピングテーブル
   const modeMap: { [key in ModeChar]?: InputMode } = {
-    '濁音符': 'Dakuon',
-    '半濁音符': 'Handakuon',
-    '拗音符': 'Youon',
-    '拗濁音符': 'YouDakuon',
-    '拗半濁音符': 'YouHandakuon',
-    '数符': 'Suuji',
-    '外字符': 'Alphabet',
+    濁音符: 'Dakuon',
+    半濁音符: 'Handakuon',
+    拗音符: 'Youon',
+    拗濁音符: 'YouDakuon',
+    拗半濁音符: 'YouHandakuon',
+    数符: 'Suuji',
+    外字符: 'Alphabet',
     // '大文字符'をここに追加するかも
-    '疑問符': 'Question',
-    '句点': 'Kuten',
+    疑問符: 'Question',
+    句点: 'Kuten',
     '[4,5,6]点': 'Tokushu456',
   };
 

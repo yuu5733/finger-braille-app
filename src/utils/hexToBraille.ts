@@ -1,4 +1,4 @@
-import type {BrailleChar, brailleHex} from '../data/types'
+import type { BrailleChar, brailleHex } from '../types/braille';
 
 /**
  * 16進数の点字コードをUnicode点字文字に変換する

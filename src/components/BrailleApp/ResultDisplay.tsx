@@ -1,5 +1,5 @@
 import type { FC } from 'react';
-import type { BrailleChar, BrailleCode } from '../../data/types';
+import type { BrailleChar, BrailleCode } from '../../types/braille';
 import { dotsToHex } from '../../utils/dotsToHex';
 import styles from './ResultDisplay.module.css';
 

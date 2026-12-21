@@ -2,7 +2,7 @@
 
 // 2. 型定義 (Type Imports)
 import type { FC } from 'react';
-import type { InputMode } from '../../data/types';
+import type { InputMode } from '../../types/braille';
 
 // 3. サードパーティライブラリ (※ 無し)
 
@@ -27,9 +27,7 @@ const ModeDisplay: FC<ModeDisplayProps> = ({ currentMode }) => {
 
   const modeClassName = `${styles.modeDisplay} ${styles[config.classNameKey]}`;
 
-  return (
-    <div className={modeClassName}>{config.label}</div>
-  );
+  return <div className={modeClassName}>{config.label}</div>;
 };
 
 export default ModeDisplay;

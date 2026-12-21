@@ -2,17 +2,17 @@ import { useState, useEffect, useRef } from 'react';
 import { DynamicBrailleView } from './MomoBrailleList.tsx';
 import init, { Predictor, BrailleTranslator } from 'momors_wasm';
 import { parseTextToBrailleCells } from '../../utils/wasmParser';
-import type { BrailleData } from '../../data/types';
+import type { BrailleData } from '../../types/braille.ts';
 import styles from './MomoWasmClient.module.css';
 
 export default function WasmClient() {
   const [input, setInput] = useState('今日は、いい天気ですね');
   const [loading, setLoading] = useState(false);
   const [isInitialized, setIsInitialized] = useState(false);
-  const [data, setData] = useState<{ 
-    original: string; 
-    kana: string; 
-    brailleCells: BrailleData[]; 
+  const [data, setData] = useState<{
+    original: string;
+    kana: string;
+    brailleCells: BrailleData[];
   } | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -98,7 +98,9 @@ export default function WasmClient() {
     <div className={styles.testSection}>
       <h2>2. テキストの指点字への変換</h2>
       <p className={styles.statusText}>
-        {isInitialized ? 'ライブラリ「MOMO」の準備が完了しました' : 'ライブラリ「MOMO」の読み込み中...'}
+        {isInitialized
+          ? 'ライブラリ「MOMO」の準備が完了しました'
+          : 'ライブラリ「MOMO」の読み込み中...'}
       </p>
 
       <form onSubmit={handleConvert} className={styles.form}>
@@ -117,8 +119,8 @@ export default function WasmClient() {
             rows={3}
           />
         </label>
-        <button 
-          type="submit" 
+        <button
+          type="submit"
           id="convert-btn"
           disabled={loading || !isInitialized}
           className={`${styles.convertBtn} btn-primary`}
@@ -131,17 +133,23 @@ export default function WasmClient() {
 
       {data && (
         <div className={styles.resultContainer}>
-          <p><strong>原文:</strong> {data.original}</p>
-          <p><strong>仮名:</strong> {data.kana}</p>
-          
+          <p>
+            <strong>原文:</strong> {data.original}
+          </p>
+          <p>
+            <strong>仮名:</strong> {data.kana}
+          </p>
+
           <div className={styles.cellsWrapper}>
-            <p><strong>点字セル表示:</strong></p>
-            
+            <p>
+              <strong>点字セル表示:</strong>
+            </p>
+
             <ul className={styles.cellsList}>
               {data.brailleCells.map((cellData, index) => {
-                const brailleStr = cellData.subCells 
-                  ? cellData.subCells.map(sc => sc.brailleChar).join('') 
-                  : (cellData.brailleChar || '');
+                const brailleStr = cellData.subCells
+                  ? cellData.subCells.map((sc) => sc.brailleChar).join('')
+                  : cellData.brailleChar || '';
 
                 return (
                   <li key={index} className={styles.cellItem}>

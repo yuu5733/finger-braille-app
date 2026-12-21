@@ -1,6 +1,12 @@
-import type { BrailleData, InputMode, BrailleChar } from '../data/types';
+import type { BrailleData, InputMode, BrailleChar } from '../types/braille';
 
-import { getBrailleData, getNumberData, getAlphabetData, getCurrentDots, isBrailleCodeMatch } from '../utils/brailleConverter';
+import {
+  getBrailleData,
+  getNumberData,
+  getAlphabetData,
+  getCurrentDots,
+  isBrailleCodeMatch,
+} from '../utils/brailleConverter';
 import { getConvertedCharacter } from '../utils/modeLogic';
 import { dotsToHex } from '../utils/dotsToHex';
 import { hexToBraille } from '../utils/hexToBraille';
@@ -29,7 +35,9 @@ export function useBrailleInputData(
   }
 
   // 点字キー（f, d, s, j, k, l）が1つも含まれていない場合（スペースキー単体など）は点字データとして処理しない
-  const hasDotKeys = ['f', 'd', 's', 'j', 'k', 'l'].some(key => stabilizedKeys.has(key));
+  const hasDotKeys = ['f', 'd', 's', 'j', 'k', 'l'].some((key) =>
+    stabilizedKeys.has(key)
+  );
   if (!hasDotKeys) {
     return null;
   }
@@ -43,9 +51,9 @@ export function useBrailleInputData(
       // 数符自体はここではモードデータではないが、Suujiモードの特殊入力として扱う
 
       const data: BrailleData = {
-          character: '数符',
-          brailleChar: hexToBraille(brailleCodes.sufu),
-          dots: currentDots,
+        character: '数符',
+        brailleChar: hexToBraille(brailleCodes.sufu),
+        dots: currentDots,
       };
 
       return { data };
@@ -84,9 +92,9 @@ export function useBrailleInputData(
       // 外字符自体はここではモードデータではないが、Alphabetモードの特殊入力として扱う
 
       const data: BrailleData = {
-          character: '外字符',
-          brailleChar: hexToBraille(brailleCodes.gaijiFu),
-          dots: currentDots,
+        character: '外字符',
+        brailleChar: hexToBraille(brailleCodes.gaijiFu),
+        dots: currentDots,
       };
 
       return { data };
@@ -99,7 +107,7 @@ export function useBrailleInputData(
     }
 
     // 3. Alphabetモードで不明な点字の場合
-    let brailleText:BrailleChar = '';
+    let brailleText: BrailleChar = '';
     if (currentDots.length > 0) {
       brailleText = hexToBraille(dotsToHex(currentDots));
     }
@@ -124,7 +132,10 @@ export function useBrailleInputData(
         currentMode === 'YouDakuon' ||
         currentMode === 'YouHandakuon'
       ) {
-        const convertedChar = getConvertedCharacter(currentMode, characterData.character);
+        const convertedChar = getConvertedCharacter(
+          currentMode,
+          characterData.character
+        );
         if (convertedChar !== '不明') {
           return {
             data: {
@@ -140,7 +151,7 @@ export function useBrailleInputData(
   }
 
   // ---通常モードで不明な点字の表示ロジック ---
-  let brailleText:BrailleChar = '';
+  let brailleText: BrailleChar = '';
   if (currentDots.length > 0) {
     brailleText = hexToBraille(dotsToHex(currentDots));
   }

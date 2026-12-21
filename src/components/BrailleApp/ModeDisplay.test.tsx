@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, test } from 'vitest';
 import ModeDisplay from './ModeDisplay';
-import type { InputMode } from '../../data/types';
+import type { InputMode } from '../../types/braille';
 
 describe('ModeDisplay', () => {
   test('各モードに対応するラベルを表示する', () => {

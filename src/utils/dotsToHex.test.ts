@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 import { dotsToHex } from './dotsToHex';
-import type { BrailleDot } from '../data/types';
+import type { BrailleDot } from '../types/braille';
 
 describe('dotsToHex', () => {
   test('空配列は 0x00 を返す', () => {
