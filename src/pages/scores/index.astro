@@ -1,0 +1,22 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import PracticeLogSection from "../../components/scores/PracticeLogSection";
+---
+
+<Layout
+  title="練習記録"
+  siteDescription="指点字練習の成績を保存し、履歴を確認できるページです。"
+>
+  <main>
+    <PracticeLogSection client:only="react" />
+  </main>
+
+  <style>
+    main {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem 1rem;
+    }
+  </style>
+</Layout>
