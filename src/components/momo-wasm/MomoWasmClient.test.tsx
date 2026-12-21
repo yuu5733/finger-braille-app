@@ -15,12 +15,16 @@ const mockFreeTranslator = vi.fn();
 
 vi.mock('momors_wasm', () => ({
   default: vi.fn(),
-  Predictor: vi.fn().mockImplementation(() => ({
-    free: mockFreePredictor,
-  })),
-  BrailleTranslator: vi.fn().mockImplementation(() => ({
-    free: mockFreeTranslator,
-  })),
+  Predictor: vi.fn(
+    class {
+      free = mockFreePredictor;
+    }
+  ),
+  BrailleTranslator: vi.fn(
+    class {
+      free = mockFreeTranslator;
+    }
+  ),
 }));
 
 vi.mock('../../utils/wasmParser', () => ({
@@ -72,7 +76,8 @@ describe('MomoWasmClient', () => {
     fireEvent.click(convertBtn);
 
     await waitFor(() => {
-      expect(screen.getByText('Kyō')).toBeDefined();
+      const originalRow = screen.getByText(/原文:/).closest('p');
+      expect(originalRow?.textContent).toContain('Kyō');
       expect(screen.getByText('きょう')).toBeDefined();
     });
 
