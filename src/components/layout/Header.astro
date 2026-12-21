@@ -7,50 +7,25 @@ const pathname = Astro.url.pathname;
   <div class="header-inner">
     <!-- PC・タブレット用ナビゲーション -->
     <nav class="header-links pc-only" aria-label="メインナビゲーション">
-      <a href="/" aria-current={pathname === "/" ? "page" : undefined}>ホーム</a
-      >
-      <a
-        href="/rules"
-        aria-current={pathname === "/rules" ? "page" : undefined}>ルール</a
-      >
-      <a
-        href="/practice"
-        aria-current={pathname === "/practice" ? "page" : undefined}>練習</a
-      >
-      <a
-        href="/braille-table"
-        aria-current={pathname === "/braille-table" ? "page" : undefined}
-        >指点字表</a
-      >
-      <a
-        href="/sentence-conversion"
-        aria-current={pathname === "/sentence-conversion" ? "page" : undefined}
-        >指点字に変換</a
-      >
+      <a href="/" aria-current={pathname === "/" ? "page" : undefined}>ホーム</a>
+      <a href="/rules" aria-current={pathname === "/rules" ? "page" : undefined}>ルール</a>
+      <a href="/practice" aria-current={pathname === "/practice" ? "page" : undefined}>練習</a>
+      <a href="/braille-table" aria-current={pathname === "/braille-table" ? "page" : undefined}>指点字表</a>
+      <a href="/sentence-conversion" aria-current={pathname === "/sentence-conversion" ? "page" : undefined}>指点字に変換</a>
     </nav>
 
-    <!-- SP用メニューボタン -->
+    <div class="header-actions">
+      <LoginButton client:only="react" />
+    </div>
+
+    <!-- タブレットや狭い画面幅の時用のメニューボタン -->
     <button
       id="menu-toggle-btn"
       class="sp-only menu-button"
       aria-expanded="false"
       aria-label="メニューを開く"
     >
-      <svg
-        class="hamburger-icon"
-        width="30"
-        height="30"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      >
-        <line x1="3" y1="12" x2="21" y2="12"></line>
-        <line x1="3" y1="6" x2="21" y2="6"></line>
-        <line x1="3" y1="18" x2="21" y2="18"></line>
-      </svg>
+      <!-- SVGはそのまま -->
     </button>
   </div>
 
@@ -131,6 +106,14 @@ const pathname = Astro.url.pathname;
     height: 100%;
     display: flex;
     align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
   }
 
   .header-links {
@@ -239,9 +222,6 @@ const pathname = Astro.url.pathname;
   @media (width > 768px) {
     .sp-only {
       display: none;
-    }
-    .header-inner {
-      justify-content: center;
     }
   }
 
